@@ -1,0 +1,14 @@
+- task=pusht_lowdim
+- n_obs_steps=8
+- training.seed=43
+- training.device=cuda:0
+- training.num_epochs=1000
+- training.rollout_every=100
+- training.checkpoint_every=100
+- checkpoint.topk.k=2
+- task.env_runner.n_envs=4
+- task.env_runner.n_test=30
+- task.env_runner.n_train=2
+- task.env_runner.n_train_vis=1
+- logging.project=cs230-dp
+- logging.name=To8_seed43

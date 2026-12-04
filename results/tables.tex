@@ -1,0 +1,57 @@
+\begin{table}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & $T_a{=}1$ & \multicolumn{2}{c}{$T_a{=}2$} & \multicolumn{2}{c}{$T_a{=}4$} & \multicolumn{2}{c}{$T_a{=}8$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & & after & before & after & before & after & before \\
+\midrule
+$T_o{=}1$ & 0.37 $\pm$ 0.28 & 0.35 $\pm$ 0.22 & 0.36 $\pm$ 0.24 & 0.40 $\pm$ 0.09 & 0.35 $\pm$ 0.06 & 0.52 $\pm$ 0.10 & 0.51 $\pm$ 0.14 \\
+$T_o{=}2$ & 0.32 $\pm$ 0.19 & 0.35 $\pm$ 0.09 & 0.34 $\pm$ 0.28 & 0.35 $\pm$ 0.10 & 0.40 $\pm$ 0.15 & 0.39 $\pm$ 0.10 & 0.43 $\pm$ 0.14 \\
+$T_o{=}4$ & 0.31 $\pm$ 0.14 & 0.40 $\pm$ 0.07 & 0.36 $\pm$ 0.12 & 0.48 $\pm$ 0.10 & 0.50 $\pm$ 0.12 & 0.50 $\pm$ 0.06 & 0.52 $\pm$ 0.11 \\
+$T_o{=}8$ & 0.39 $\pm$ 0.15 & 0.35 $\pm$ 0.19 & 0.36 $\pm$ 0.27 & 0.40 $\pm$ 0.15 & 0.40 $\pm$ 0.27 & 0.26 $\pm$ 0.19 & 0.32 $\pm$ 0.18 \\
+\bottomrule
+\end{tabular}}
+\caption{Recovery rate (share of eligible starts that still succeed after the push), pooled over push sizes; mean $\pm$ 95\% CI over 4 training seeds. Eligible: clean rollout succeeds and the pair is identical before the push; at least 25 eligible starts per seed in every cell.}
+\label{tab:recovery}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & 15 px & 30 px & 60 px \\
+\midrule
+Pushed pairs & 8483 & 8396 & 8514 \\
+Score drop, clean succeeded & +0.037 & +0.053 & +0.081 \\
+Score drop, clean failed & $-$0.024 & $-$0.047 & $-$0.078 \\
+Success after push, clean succeeded (recovery) & 44\% & 42\% & 39\% \\
+Success after push, clean failed & 25\% & 25\% & 25\% \\
+Push increased coverage (free help) & 29\% & 26\% & 22\% \\
+Recovery delay, median [quartiles] & 6 [$-$26, 50] & 14 [$-$26, 56] & 23 [$-$17, 72] \\
+\bottomrule
+\end{tabular}
+\caption{Effect of push size, pooled over all policies, $T_a$, timings and seeds (pairs identical before the push only). Score drop = clean post-push max reward $-$ displaced post-push max reward. Delay in steps relative to the clean rollout (negative = faster).}
+\label{tab:pushsize}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Test & Comparison & Difference & $t$ & $p$ \\
+\midrule
+Welch & $T_o{=}8$ vs.\ $T_o{=}1$ & +0.027 & 1.01 & 0.36 \\
+Welch & $T_o{=}8$ vs.\ $T_o{=}2$ & +0.033 & 1.29 & 0.27 \\
+Welch & $T_o{=}8$ vs.\ $T_o{=}4$ & +0.028 & 1.13 & 0.33 \\
+\midrule
+Paired & before $-$ after, $T_o{=}1$ & +0.000 & 0.44 & 0.69 \\
+Paired & before $-$ after, $T_o{=}2$ & +0.005 & 1.53 & 0.22 \\
+Paired & before $-$ after, $T_o{=}4$ & +0.000 & 0.01 & 0.99 \\
+Paired & before $-$ after, $T_o{=}8$ & +0.013 & 1.54 & 0.22 \\
+\bottomrule
+\end{tabular}
+\caption{Tests on per-policy mean score drop (clean-success starts; 4 policies per $T_o$). Welch: pooled over $T_a$, timing and push size. Paired: push right before vs.\ right after a replan, $T_a \in \{2,4,8\}$. Bonferroni thresholds: $0.05/3 \approx 0.017$ (Welch), $0.05/4 = 0.0125$ (paired). No test is significant.}
+\label{tab:tests}
+\end{table}

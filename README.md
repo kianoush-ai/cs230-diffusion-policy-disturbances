@@ -22,7 +22,7 @@ results/
   rollouts_seed45.jsonl.gz  # 10,000 rollouts (training seed 45)
   fig_comparison.pdf/.png   # main figure of the report
   tables.tex, table_clean.tex
-cs230_displacement.ipynb    # Colab notebook: displacement demo with the authors' pretrained checkpoint
+cs230_displacement_collab.ipynb    # Colab notebook: displacement demo with the authors' pretrained checkpoint
 ```
 
 ## Setup
